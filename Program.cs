@@ -179,9 +179,13 @@ Console.Clear();
 // Console.WriteLine($"How many Mario characters don't have a alias: {countNoMarioAlias}");
 
 // List the character(s) with no alias (Mario series) - return character name and alias only.
-foreach(var c in characters
-   .Where(c => c.Series.Contains("Mario") && c.Alias.Count == 0)
-   .Select(c => new { c.Name, c.Alias}))
- {
-    Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
- }
+// Answer: foreach(var c in characters
+//    .Where(c => c.Series.Contains("Mario") && c.Alias.Count == 0)
+//    .Select(c => new { c.Name, c.Alias}))
+//  {
+//     Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
+//  }
+
+// Are there any character(s) with no alias (Donkey Kong series)?
+bool anyDKNoAlias = characters.Any(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0);
+ Console.WriteLine($"Are there any Donkey Kong characters with no alias: {anyDKNoAlias}");
