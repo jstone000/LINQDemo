@@ -227,5 +227,13 @@ Console.Clear();
 //  }
 
 // How many character(s) have a species of Kremling?
-int specieOfKremling = characters.Count(c => c.Species.Contains("Kremling"));
-Console.WriteLine($"Number of characters with species of Kremling: {specieOfKremling}");
+// Answer: int specieOfKremling = characters.Count(c => c.Species.Contains("Kremling"));
+// Console.WriteLine($"Number of characters with species of Kremling: {specieOfKremling}");
+
+// List the character(s) that have a species of Kremling - return character name only.
+foreach (var c in characters
+      .Where(c => c.Species.Contains("Kremling"))
+      .Select(c => new { c.Name}))
+  {
+      Console.WriteLine($"{c.Name}");
+  }
