@@ -147,9 +147,13 @@ Console.Clear();
 // Console.WriteLine($"Characters first appearing in Donkey Kong 64: {countDK64}");
 
 // List the character(s) that made their first appearance in Donkey Kong 64 - return character name only
-foreach (var name in characters
-  .Where(c => c.FirstAppearance == "Donkey Kong 64")
-  .Select(c => c.Name))
-   {
-    Console.WriteLine(name);
-   }
+// Answer: foreach (var name in characters
+  // .Where(c => c.FirstAppearance == "Donkey Kong 64")
+  // .Select(c => c.Name))
+  //  {
+  //   Console.WriteLine(name);
+  //  }
+
+  //  Are there any character(s) with no alias (all series)?
+  bool anyNoAlias = characters.Any(c => c.Alias.Count == 0);
+  Console.WriteLine(anyNoAlias);
