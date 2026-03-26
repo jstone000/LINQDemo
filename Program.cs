@@ -195,9 +195,13 @@ Console.Clear();
 //  Console.WriteLine($"How many Donkey Kong characters don't have a alias: {countNoDKAlias}");
 
 // List the character(s) with no alias (Donkey Kong series) - return character name and alias only.
-foreach(var c in characters
-    .Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0)
-    .Select(c => new { c.Name, c.Alias}))
-  {
-     Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
-  }
+// Answer: foreach(var c in characters
+//     .Where(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0)
+//     .Select(c => new { c.Name, c.Alias}))
+//   {
+//      Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
+//   }
+
+// Do any character(s) have an alias of Snowmad King (return type must be boolean)?
+bool hasSnowmadKing = characters.Any(c => c.Alias.Contains("Snowmad King"));
+Console.WriteLine($"Do any characters have an allias of Snowmad King: {hasSnowmadKing}");
