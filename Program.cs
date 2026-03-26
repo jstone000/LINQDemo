@@ -171,5 +171,9 @@ Console.Clear();
 // }
 
 // Are there any character(s) with no alias (Mario series)?
-bool anyMarioNoAlias = characters.Any(c => c.Series.Contains("Mario") && c.Alias.Count == 0);
-Console.WriteLine($"Are there any Mario characters with no alias: {anyMarioNoAlias}");
+// Answer: bool anyMarioNoAlias = characters.Any(c => c.Series.Contains("Mario") && c.Alias.Count == 0);
+// Console.WriteLine($"Are there any Mario characters with no alias: {anyMarioNoAlias}");
+
+// How many character(s) with no alias (Mario series)?
+int countNoMarioAlias = characters.Count(c => c.Series.Contains("Mario") && c.Alias.Count == 0);
+Console.WriteLine($"How many Mario characters don't have a alias: {countNoMarioAlias}");
