@@ -215,5 +215,13 @@ Console.Clear();
 // }
 
 // Do any character(s) that have an alias of Winter Kong (return type must be boolean)?
-bool hasWinterKong = characters.Any(c => c.Alias.Contains("Winter Kong"));
- Console.WriteLine($"Do any characters have an allias of Winter Kong: {hasWinterKong}");
+// Answer: bool hasWinterKong = characters.Any(c => c.Alias.Contains("Winter Kong"));
+//  Console.WriteLine($"Do any characters have an allias of Winter Kong: {hasWinterKong}");
+
+// List the character(s) that have an alias of Winter Kong - return character name and alias only.
+foreach (var c in characters
+     .Where(c => c.Alias.Contains("Winter Kong"))
+     .Select(c => new { c.Name, c.Alias }))
+ {
+     Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
+ }
