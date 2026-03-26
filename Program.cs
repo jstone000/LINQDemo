@@ -207,9 +207,13 @@ Console.Clear();
 // Console.WriteLine($"Do any characters have an allias of Snowmad King: {hasSnowmadKing}");
 
 // List the character(s) that have an alias of Snowmad King - return character name and alias only.
-foreach (var c in characters
-    .Where(c => c.Alias.Contains("Snowmad King"))
-    .Select(c => new { c.Name, c.Alias }))
-{
-    Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
-}
+// Answer: foreach (var c in characters
+//     .Where(c => c.Alias.Contains("Snowmad King"))
+//     .Select(c => new { c.Name, c.Alias }))
+// {
+//     Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)}");
+// }
+
+// Do any character(s) that have an alias of Winter Kong (return type must be boolean)?
+bool hasWinterKong = characters.Any(c => c.Alias.Contains("Winter Kong"));
+ Console.WriteLine($"Do any characters have an allias of Winter Kong: {hasWinterKong}");
