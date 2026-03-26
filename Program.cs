@@ -251,5 +251,13 @@ Console.Clear();
 //    }
 
 // How many character(s) in the Mario series are Koopa species?
-int marioKoopas = characters.Count(c => c.Series.Contains("Mario") && c.Species == "Koopas");
- Console.WriteLine($"Number of Koopa characters in the Mario series: {marioKoopas}");
+// Answer: int marioKoopas = characters.Count(c => c.Series.Contains("Mario") && c.Species == "Koopa");
+//  Console.WriteLine($"Number of Koopa characters in the Mario series: {marioKoopas}");
+
+// List the character(s) in the Mario series that are Koopa species - return character name only.
+foreach (var c in characters
+        .Where(c => c.Series.Contains("Mario") && c.Species == "Koopa")
+        .Select(c => new { c.Name}))
+    {
+        Console.WriteLine($"{c.Name}");
+    }
