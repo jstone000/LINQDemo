@@ -163,9 +163,13 @@ Console.Clear();
   // Console.WriteLine($"How many characters don't have a alias: {countNoAlias}");
 
   // List the character(s) with no alias (all series) - return character name, alias and series only
-  foreach(var c in characters
-  .Where(c => c.Alias.Count == 0)
-  .Select(c => new { c.Name, c.Alias, c.Series }))
-{
-   Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)} | Series: {string.Join(", ", c.Series)}");
-}
+//   Answer: foreach(var c in characters
+//   .Where(c => c.Alias.Count == 0)
+//   .Select(c => new { c.Name, c.Alias, c.Series }))
+// {
+//    Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)} | Series: {string.Join(", ", c.Series)}");
+// }
+
+// Are there any character(s) with no alias (Mario series)?
+bool anyMarioNoAlias = characters.Any(c => c.Series.Contains("Mario") && c.Alias.Count == 0);
+Console.WriteLine($"Are there any Mario characters with no alias: {anyMarioNoAlias}");
