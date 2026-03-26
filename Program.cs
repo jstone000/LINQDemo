@@ -187,5 +187,9 @@ Console.Clear();
 //  }
 
 // Are there any character(s) with no alias (Donkey Kong series)?
-bool anyDKNoAlias = characters.Any(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0);
- Console.WriteLine($"Are there any Donkey Kong characters with no alias: {anyDKNoAlias}");
+// Answer: bool anyDKNoAlias = characters.Any(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0);
+//  Console.WriteLine($"Are there any Donkey Kong characters with no alias: {anyDKNoAlias}");
+
+// How many character(s) with no alias (Donkey Kong series)?
+int countNoDKAlias = characters.Count(c => c.Series.Contains("Donkey Kong") && c.Alias.Count == 0);
+ Console.WriteLine($"How many Donkey Kong characters don't have a alias: {countNoDKAlias}");
