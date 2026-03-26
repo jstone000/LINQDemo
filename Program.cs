@@ -129,6 +129,14 @@ Console.Clear();
 // }
 
 // How many character(s) were created in 1981 (Donkey Kong series)?
-int count1981DK = characters
- .Count(c => c.YearCreated == 1981 && c.Series.Contains("Donkey Kong"));
- Console.WriteLine($"How many character(s) were created in 1981 (Donkey Kong series)? {count1981DK}");
+// Answer: int count1981DK = characters
+//  .Count(c => c.YearCreated == 1981 && c.Series.Contains("Donkey Kong"));
+//  Console.WriteLine($"How many character(s) were created in 1981 (Donkey Kong series)? {count1981DK}");
+
+// List the character(s) created in that 1981 (Donkey Kong series) - return character name only.
+foreach (var name in characters
+ .Where(c => c.YearCreated == 1981 && c.Series.Contains("Donkey Kong"))
+ .Select(c => c.Name))
+  {
+   Console.WriteLine(name);
+  }
