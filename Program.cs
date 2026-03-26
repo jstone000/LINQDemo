@@ -110,7 +110,12 @@ Console.Clear();
 // Answer: Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1981)}");
 
 //  List the character(s) created in that 1981 (all series) - return character name and series only.
-foreach (var c in characters.Where(c => c.YearCreated == 1981))
-{
-    Console.WriteLine($"{c.Name} ({string.Join(", ", c.Series)})");
-}
+// foreach (var c in characters.Where(c => c.YearCreated == 1981))
+// {
+//     Console.WriteLine($"{c.Name} ({string.Join(", ", c.Series)})");
+// }
+
+// How many character(s) were created in 1981 (Mario series)?
+int count1981Mario = characters
+.Count(c => c.YearCreated == 1981 && c.Series.Contains("Mario"));
+Console.WriteLine($"How many character(s) were created in 1981 (Mario series)? {count1981Mario}");
