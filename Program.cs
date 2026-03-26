@@ -107,4 +107,10 @@ Console.Clear();
 // How many character(s) were created in 1981 (all series)?
 // Example from demo code: // how many characters were created in 1995
 // Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1995)}");
-Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1981)}");
+// Answer: Console.WriteLine($"How many? {characters.Count(c => c.YearCreated == 1981)}");
+
+//  List the character(s) created in that 1981 (all series) - return character name and series only.
+foreach (var c in characters.Where(c => c.YearCreated == 1981))
+{
+    Console.WriteLine($"{c.Name} ({string.Join(", ", c.Series)})");
+}
