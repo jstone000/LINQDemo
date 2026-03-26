@@ -159,5 +159,13 @@ Console.Clear();
   // Console.WriteLine($"Are there any characters with no alias's: {anyNoAlias}");
 
   // How many character(s) with no alias (all series)?
-  int countNoAlias = characters.Count(c => c.Alias.Count == 0);
-  Console.WriteLine($"How many characters don't have a alias: {countNoAlias}");
+  // Answer: int countNoAlias = characters.Count(c => c.Alias.Count == 0);
+  // Console.WriteLine($"How many characters don't have a alias: {countNoAlias}");
+
+  // List the character(s) with no alias (all series) - return character name, alias and series only
+  foreach(var c in characters
+  .Where(c => c.Alias.Count == 0)
+  .Select(c => new { c.Name, c.Alias, c.Series }))
+{
+   Console.WriteLine($"{c.Name} | Alias: {string.Join(", ", c.Alias)} | Series: {string.Join(", ", c.Series)}");
+}
