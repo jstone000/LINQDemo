@@ -255,9 +255,13 @@ Console.Clear();
 //  Console.WriteLine($"Number of Koopa characters in the Mario series: {marioKoopas}");
 
 // List the character(s) in the Mario series that are Koopa species - return character name only.
-foreach (var c in characters
-        .Where(c => c.Series.Contains("Mario") && c.Species == "Koopa")
-        .Select(c => new { c.Name}))
-    {
-        Console.WriteLine($"{c.Name}");
-    }
+// Answer: foreach (var c in characters
+//         .Where(c => c.Series.Contains("Mario") && c.Species == "Koopa")
+//         .Select(c => new { c.Name}))
+//     {
+//         Console.WriteLine($"{c.Name}");
+//     }
+
+// How many character(s) in the Mario series are something other than Human or Koopa species?
+int marioHumansAndKoopas = characters.Count(c => c.Series.Contains("Mario") && c.Species == "Human" && c.Species == "Koopa");
+ Console.WriteLine($"Number of Human characters in the Mario series: {marioHumansAndKoopas}");
