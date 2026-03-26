@@ -239,5 +239,13 @@ Console.Clear();
 //   }
 
 // How many character(s) in the Mario series are Human species?
-int marioHumans = characters.Count(c => c.Series.Contains("Mario") && c.Species == "Human");
-Console.WriteLine($"Number of Human characters in the Mario series: {marioHumans}");
+// Answer: int marioHumans = characters.Count(c => c.Series.Contains("Mario") && c.Species == "Human");
+// Console.WriteLine($"Number of Human characters in the Mario series: {marioHumans}");
+
+// List the character(s) in the Mario series that are Human species - return character name only.
+foreach (var c in characters
+       .Where(c => c.Series.Contains("Mario") && c.Species == "Human")
+       .Select(c => new { c.Name}))
+   {
+       Console.WriteLine($"{c.Name}");
+   }
